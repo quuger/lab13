@@ -1,0 +1,60 @@
+==> yandex.web: Creating temporary RSA SSH key for instance...
+==> yandex.web: Using as source image: fd82uu29gi6lqjrrial8 (name: "ubuntu-22-04-lts-v20261214", family: "ubuntu-2204-lts")
+==> yandex.web: Use provided subnet id e9bf6tgt01l8cr2a5p7s
+==> yandex.web: Creating disk...
+==> yandex.web: Creating instance...
+==> yandex.web: Waiting for instance with id fhm37hubrh1a14l0qj7u to become active...
+    yandex.web: Detected instance IP: 89.169.157.214
+==> yandex.web: Using SSH communicator to connect: 89.169.157.214
+==> yandex.web: Waiting for SSH to become available...
+==> yandex.web: Connected to SSH!
+==> yandex.web: Provisioning with Ansible...
+    yandex.web: Setting up proxy adapter for Ansible....
+    yandex.web:
+    yandex.web: PLAY [all] *********************************************************************
+    yandex.web:
+    yandex.web: TASK [raw] *********************************************************************
+    yandex.web: changed: [default]
+    yandex.web:
+    yandex.web: TASK [web : apt] ***************************************************************
+    yandex.web: [WARNING]: Platform linux on host default is using the discovered Python
+    yandex.web: interpreter at /usr/bin/python3.10, but future installation of another Python
+    yandex.web: interpreter could change the meaning of that path. See
+    yandex.web: https://docs.ansible.com/ansible-
+    yandex.web: core/2.17/reference_appendices/interpreter_discovery.html for more information.
+    yandex.web: changed: [default]
+    yandex.web:
+    yandex.web: TASK [web : copy] **************************************************************
+    yandex.web: changed: [default] => (item={'src': 'app.py', 'dest': '/opt/app.py'})
+    yandex.web: changed: [default] => (item={'src': 'flask.service', 'dest': '/etc/systemd/system/flask.service'})
+    yandex.web: changed: [default] => (item={'src': 'nginx.conf', 'dest': '/etc/nginx/sites-available/default'})
+    yandex.web:
+    yandex.web: TASK [web : command] ***********************************************************
+    yandex.web: ok: [default]
+    yandex.web:
+    yandex.web: TASK [web : systemd] ***********************************************************
+    yandex.web: changed: [default] => (item=nginx)
+    yandex.web: ok: [default] => (item=flask)
+    yandex.web:
+    yandex.web: TASK [web : command] ***********************************************************
+    yandex.web: changed: [default]
+    yandex.web:
+    yandex.web: PLAY RECAP *********************************************************************
+    yandex.web: default                    : ok=6    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+    yandex.web:
+==> yandex.web: Stopping instance...
+==> yandex.web: Deleting instance...
+    yandex.web: Instance has been deleted!
+==> yandex.web: Creating image: hw13-web-20261219094849
+==> yandex.web: Waiting for image to complete...
+==> yandex.web: Success image create...
+==> yandex.web: Destroying boot disk...
+    yandex.web: Disk has been deleted!
+==> yandex.web: Running post-processor:  (type manifest)
+Build 'yandex.web' finished after 3 minutes 30 seconds.
+
+==> Wait completed after 3 minutes 30 seconds
+
+==> Builds finished. The artifacts of successful builds are:
+--> yandex.web: A disk image was created: hw13-web-20261219094849 (id: fd8sov880lgmq3k72158) with family name 
+--> yandex.web: A disk image was created: hw13-web-20261219094849 (id: fd8sov880lgmq3k72158) with family name 

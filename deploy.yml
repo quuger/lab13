@@ -37,6 +37,7 @@
         name: "{{ instance.network_interfaces[0].primary_v4_address.one_to_one_nat.address }}"
         groups: web
         ansible_user: yc-user
+        ansible_port: 443
         ansible_ssh_private_key_file: "{{ key }}"
         ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes"
       changed_when: false

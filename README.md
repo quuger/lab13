@@ -32,3 +32,11 @@ curl -fi --retry 30 --retry-delay 3 --retry-all-errors "http://$ip:80/"
 ansible-playbook -i inventory.ini deploy.yml
 yc compute instance list
 ```
+
+## Результат
+
+Образ `fd8sov880lgmq3k72158`, ВМ `fhmvhv5idnp63ecru2gk`. SSH на порту 443.
+
+[Сборка](build.txt) → [запуск](deploy.txt) → [после перезагрузки](reboot.txt) → [повторный запуск](repeat.txt).
+
+После перезагрузки 502 → 200 за 3 с. Повторно changed=0, ВМ одна.

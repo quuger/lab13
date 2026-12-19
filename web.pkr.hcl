@@ -17,9 +17,19 @@ source "yandex" "web" {
   zone                = "ru-central1-a"
   source_image_family = "ubuntu-2204-lts"
   image_name          = "hw13-web-${formatdate("YYYYMMDDhhmmss", timestamp())}"
-  ssh_username        = "ubuntu"
-  use_ipv4_nat        = true
-  disk_size_gb        = 10
+  ssh_port            = 443
+  ssh_timeout         = "2m"
+  metadata = {
+    user-data = <<-DATA
+      #cloud-config
+      runcmd:
+        - echo 'Port 443' > /etc/ssh/sshd_config.d/hw13.conf
+        - systemctl restart ssh
+    DATA
+  }
+  ssh_username = "ubuntu"
+  use_ipv4_nat = true
+  disk_size_gb = 10
 }
 
 variable "folder" {

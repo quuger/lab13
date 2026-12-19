@@ -1,0 +1,15 @@
+HTTP/1.1 502 Bad Gateway
+Server: nginx/1.18.0 (Ubuntu)
+Date: Sat, 19 Dec 2026 09:54:12 GMT
+Content-Type: text/html
+Content-Length: 166
+Connection: keep-alive
+
+HTTP/1.1 200 OK
+Server: nginx/1.18.0 (Ubuntu)
+Date: Sat, 19 Dec 2026 09:54:15 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 16
+Connection: keep-alive
+
+Hello from HW13!
