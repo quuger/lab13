@@ -1,0 +1,5 @@
+
+playbook: prepare.yml
+
+playbook: deploy.yml
+The configuration is valid.

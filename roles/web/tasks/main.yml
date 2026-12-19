@@ -1,0 +1,24 @@
+- apt:
+    name: [python3-flask, gunicorn, nginx]
+    state: present
+
+- copy:
+    src: "{{ item.src }}"
+    dest: "{{ item.dest }}"
+    mode: '0644'
+  loop:
+    - {src: app.py, dest: /opt/app.py}
+    - {src: flask.service, dest: /etc/systemd/system/flask.service}
+    - {src: nginx.conf, dest: /etc/nginx/sites-available/default}
+
+- command: nginx -t
+  changed_when: false
+
+- systemd:
+    name: "{{ item }}"
+    daemon_reload: true
+    enabled: false
+    state: stopped
+  loop: [nginx, flask]
+
+- command: cloud-init clean --logs

@@ -1,0 +1,67 @@
+- hosts: localhost
+  gather_facts: false
+  vars:
+    vm: hw13-web
+    image_id: "{{ (lookup('file', 'manifest.json') | from_json).builds[-1].artifact_id.split(':')[-1] }}"
+    subnet: "{{ lookup('env', 'PKR_VAR_subnet') }}"
+    key: "{{ lookup('env', 'HOME') }}/.ssh/yc-rsa"
+  tasks:
+    - command: yc compute instance list --format json
+      register: instances
+      changed_when: false
+
+    - command: >
+        yc compute instance create --name {{ vm }} --zone ru-central1-a
+        --cores 2 --memory 2GB --core-fraction 20
+        --create-boot-disk image-id={{ image_id }},size=10GB
+        --network-interface subnet-id={{ subnet }},nat-ip-version=ipv4
+        --ssh-key {{ key }}.pub
+      when: vm not in (instances.stdout | from_json | map(attribute='name') | list)
+
+    - command: yc compute instance get {{ vm }} --format json
+      register: info
+      changed_when: false
+
+    - set_fact:
+        instance: "{{ info.stdout | from_json }}"
+
+    - command: yc compute disk get --id {{ instance.boot_disk.disk_id }} --format json
+      register: disk
+      changed_when: false
+
+    - assert:
+        that: (disk.stdout | from_json).source_image_id == image_id
+        success_msg: "{{ instance.id }} / {{ image_id }}"
+
+    - add_host:
+        name: "{{ instance.network_interfaces[0].primary_v4_address.one_to_one_nat.address }}"
+        groups: web
+        ansible_user: yc-user
+        ansible_ssh_private_key_file: "{{ key }}"
+        ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes"
+      changed_when: false
+
+- hosts: web
+  gather_facts: false
+  tasks:
+    - wait_for_connection:
+        timeout: 300
+
+    - systemd:
+        name: "{{ item }}"
+        enabled: true
+        state: started
+      become: true
+      loop: [flask, nginx]
+
+    - uri:
+        url: "http://{{ inventory_hostname }}:80/"
+        return_content: true
+      delegate_to: localhost
+      register: page
+      until: page.status == 200 and page.content == 'Hello from HW13!' and 'nginx' in page.server
+      retries: 15
+      delay: 2
+
+    - debug:
+        msg: "{{ page.status }} {{ page.server }} {{ page.content }}"
