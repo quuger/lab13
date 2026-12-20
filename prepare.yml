@@ -2,6 +2,11 @@
   become: true
   gather_facts: false
   pre_tasks:
-    - raw: cloud-init status --wait && apt-get update && apt-get install -y python3
+    - command: cloud-init status --wait
+      changed_when: false
+    - package:
+        name: python3
+        state: present
+        update_cache: true
   roles:
     - web
